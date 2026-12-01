@@ -23,4 +23,10 @@ public interface SnapshotRepository {
     boolean deleteByName(String name);
 
     boolean exists(String name);
+
+    /**
+     * A human-readable description of where the named snapshot is (or would be)
+     * stored, suitable for showing to the user.
+     */
+    String locationOf(String name);
 }

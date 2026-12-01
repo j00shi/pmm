@@ -74,4 +74,13 @@ class JsonSnapshotRepositoryTest {
         assertFalse(repo.exists("mac"));
         assertFalse(repo.deleteByName("mac"));
     }
+
+    @Test
+    void locationOfPointsAtTheJsonFile() {
+        JsonSnapshotRepository repo = new JsonSnapshotRepository(dir);
+        String location = repo.locationOf("mac");
+
+        assertTrue(location.endsWith("mac.json"));
+        assertTrue(location.contains(dir.getFileName().toString()));
+    }
 }

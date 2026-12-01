@@ -91,6 +91,11 @@ public final class JsonSnapshotRepository implements SnapshotRepository {
         return Files.isRegularFile(fileFor(name));
     }
 
+    @Override
+    public String locationOf(String name) {
+        return fileFor(name).toAbsolutePath().toString();
+    }
+
     private Path fileFor(String name) {
         return directory.resolve(name.trim() + EXTENSION);
     }

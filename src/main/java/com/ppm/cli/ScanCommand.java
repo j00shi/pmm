@@ -36,6 +36,7 @@ public final class ScanCommand implements Callable<Integer> {
                 .count();
         System.out.printf("Saved snapshot '%s' with %d package(s) across %d manager(s).%n",
                 snapshot.name(), snapshot.size(), managerCount);
+        System.out.printf("  at %s%n", services.snapshotRepository().locationOf(snapshot.name()));
         return 0;
     }
 
