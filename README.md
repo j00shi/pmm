@@ -34,6 +34,18 @@ java -jar target/pmm.jar --help
 
 The result is a single self-contained `target/pmm.jar`.
 
+### Running as `./pmm`
+
+A launcher script is included so you don't have to type `java -jar` each time. After building:
+
+```bash
+./pmm --help          # macOS / Linux
+pmm.cmd --help        # Windows
+```
+
+It runs the built jar with your system Java (any JDK 17+). To run `pmm` from anywhere, put it on
+your `PATH`, e.g. `ln -s "$PWD/pmm" /usr/local/bin/pmm`.
+
 ## Usage
 
 ```bash

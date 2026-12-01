@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+# Launcher for Package Manager Manager (PMM).
+# Runs the built jar with the system Java (requires a JDK 17+ on PATH).
+set -e
+
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+JAR="$SCRIPT_DIR/target/pmm.jar"
+
+if [ ! -f "$JAR" ]; then
+  echo "pmm: $JAR not found — build it first with: mvn clean package" >&2
+  exit 1
+fi
+
+exec java -jar "$JAR" "$@"
