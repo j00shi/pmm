@@ -25,11 +25,13 @@ replay_pid*
 
 # Maven build output
 target/
+dependency-reduced-pom.xml
 
 # Docs (Astro)
 docs/node_modules/
 docs/dist/
 docs/.astro/
+# PLAN.md
 
 # macOS
 .DS_Store

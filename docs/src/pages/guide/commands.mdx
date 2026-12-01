@@ -28,7 +28,7 @@ pmm [command] [options]
 <CommandCard
   command="pmm scan"
   summary="Detect local package managers and snapshot installed packages."
-  status="planned"
+  status="available"
 >
   Scans all supported package managers on your current machine and saves a portable package list.
 
@@ -44,7 +44,7 @@ pmm scan --name ubuntu-24.04
 <CommandCard
   command="pmm list"
   summary="List installed packages across one or more package managers."
-  status="planned"
+  status="available"
 >
   Provides a unified table view of packages installed on your system.
 
@@ -60,7 +60,7 @@ pmm list --manager apt
 <CommandCard
   command="pmm diff <source> [target]"
   summary="Compare installed packages between two environments or snapshots."
-  status="planned"
+  status="available"
 >
   Highlights packages present in the source snapshot that are missing on your current machine (or target snapshot).
 
@@ -76,7 +76,7 @@ pmm diff ubuntu-24.04 fedora-41
 <CommandCard
   command="pmm sync"
   summary="Install missing packages using the active system package manager."
-  status="planned"
+  status="available"
 >
   Resolves package names for your current OS and installs missing packages. Use `--dry-run` to preview changes first.
 
@@ -86,6 +86,58 @@ pmm sync --from ubuntu-24.04 --dry-run
 
 # Apply the sync
 pmm sync --from ubuntu-24.04
+```
+</CommandCard>
+
+<CommandCard
+  command="pmm search <query>"
+  summary="Ask every detected package manager which ones offer a package."
+  status="available"
+>
+  Queries all available managers in one go — useful when setting up a new machine or migrating.
+
+```bash
+pmm search ripgrep
+```
+</CommandCard>
+
+<CommandCard
+  command="pmm dedupe"
+  summary="Find software installed through more than one package manager."
+  status="available"
+>
+  Surfaces redundant installs (e.g. the same tool via both brew and flatpak) so you can clean up.
+
+```bash
+pmm dedupe
+```
+</CommandCard>
+
+<CommandCard
+  command="pmm snapshots"
+  summary="List saved snapshots, or delete one."
+  status="available"
+>
+  Shows every snapshot under `~/.pmm`, with its OS, package count and creation time.
+
+```bash
+# List snapshots
+pmm snapshots
+
+# Delete one
+pmm snapshots --delete ubuntu-24.04
+```
+</CommandCard>
+
+<CommandCard
+  command="pmm managers"
+  summary="List known package managers and their availability."
+  status="available"
+>
+  Shows all built-in and user-defined managers and whether each is present on this system.
+
+```bash
+pmm managers
 ```
 </CommandCard>
 
