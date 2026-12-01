@@ -1,36 +1,55 @@
 ---
 layout: ../../layouts/DocsLayout.astro
 title: Installation
-description: Install PMM on Windows, macOS, or Linux using your preferred package manager.
+description: Build PMM from source with Maven and run it as ./pmm on Windows, macOS, or Linux.
 ---
 
-import InstallTabs from '../../components/InstallTabs.astro';
 import Callout from '../../components/Callout.astro';
 
-## Install via Package Manager
+PMM is a single self-contained JAR built with Maven. There is nothing to download from a package
+registry — you build it once and run it anywhere a Java runtime exists.
 
-Choose your operating system below and copy the install command:
+## Prerequisites
 
-<InstallTabs />
+- **A JDK, version 17–21** — PMM targets Java 17, so any JDK from 17 up will run it.
+- **Maven** — to build the JAR.
 
-<Callout type="info" title="Building from Source">
-  Because PMM is currently in early development, package manager repositories may not be published yet. You can always build the Java CLI directly from the repository using Maven.
+<Callout type="info" title="Which JDK for building?">
+  Build with a JDK in the **17–21** range. The build generates a coverage report with JaCoCo, which
+  does not yet instrument the very newest JDKs. The resulting JAR itself runs on any JDK 17+.
 </Callout>
 
-## Build from Source
-
-Make sure you have **Java (JDK)** and **Maven** installed, then clone and build the project:
+## Build from source
 
 ```bash
 git clone https://github.com/j00shi/pmm.git
 cd pmm
-mvn package
+mvn clean package
 ```
 
-## Verify Installation
+This compiles the code, runs the test suite, and produces a runnable `target/pmm.jar`.
 
-Confirm that `pmm` is available in your `PATH`:
+## Run it
+
+A launcher script ships with the project so you never have to type `java -jar`:
 
 ```bash
-pmm --version
+./pmm --help          # macOS / Linux
+pmm.cmd --help        # Windows
 ```
+
+Prefer to run `pmm` from anywhere? Put the launcher on your `PATH`:
+
+```bash
+ln -s "$PWD/pmm" /usr/local/bin/pmm
+```
+
+## Verify
+
+```bash
+./pmm --version
+./pmm managers        # lists which package managers PMM detects on this machine
+```
+
+If `managers` shows at least one package manager as **available**, you're ready to
+[get started](./getting-started).

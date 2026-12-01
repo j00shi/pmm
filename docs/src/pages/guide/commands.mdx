@@ -7,19 +7,23 @@ description: Reference for PMM commands, global flags, and common usage patterns
 import Callout from '../../components/Callout.astro';
 import CommandCard from '../../components/CommandCard.astro';
 
-Run `pmm` in your terminal to see all available commands and options:
+Run `pmm` with no arguments (or `--help`) to see every command. The general shape is:
 
 ```bash
-pmm [command] [options]
+pmm <command> [options]
 ```
 
 ## Global Flags
 
 | Flag | Short | Description |
 | :--- | :--- | :--- |
-| `--help` | `-h` | Display help information for `pmm` or a specific subcommand |
-| `--version` | `-v` | Print the installed PMM version |
-| `--verbose` | | Show detailed output from underlying package managers |
+| `--help` | `-h` | Display help for `pmm` or any subcommand |
+| `--version` | `-V` | Print the PMM version |
+
+<Callout type="info" title="Where things are stored">
+  Snapshots live in `~/.pmm/snapshots/` and custom managers in `~/.pmm/custom-pms.json`. Set the
+  `PMM_HOME` environment variable to point PMM at a different directory.
+</Callout>
 
 ---
 
